@@ -29,6 +29,7 @@
                             <th>Nhãn Hiệu</th>
                             <th>Số Mã Hóa</th>
                             <th>Mã Dot</th>
+                            <th class="text-center">Thao Tác</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -48,13 +49,22 @@
                                     <td>@item.Brand</td>
                                     <td><code>@item.EncryptionCode</code></td>
                                     <td><span class="badge bg-warning text-dark">@item.DotCode</span></td>
+                                    <td class="text-center">
+                                        <form asp-action="DeleteProduction" asp-route-id="@item.Id" method="post" class="d-inline"
+                                              onsubmit="return confirm('Bạn có chắc muốn xóa bản ghi này không?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                Xóa
+                                            </button>
+                                        </form>
+                                    </td>
                                 </tr>
                             }
                         }
                         else
                         {
                             <tr>
-                                <td colspan="11" class="text-center py-4 text-muted">
+                                <td colspan="12" class="text-center py-4 text-muted">
                                     <i class="fa-solid fa-box-open fa-2x mb-2"></i>
                                     <p class="mb-0">Chưa có dữ liệu sản xuất nào được ghi nhận.</p>
                                 </td>

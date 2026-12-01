@@ -414,8 +414,8 @@ namespace CASU.Controllers
             }
         }
 
-        // 8. Xem lịch sử nhập liệu từ Database
-        [HttpGet]
+        // 8. Xem lịch sử nhập liệu từ Database
+        [HttpGet]
         public IActionResult History()
         {
             var listProduction = _context.ProductionLogs
@@ -423,6 +423,23 @@ namespace CASU.Controllers
               .ToList();
 
             return View(listProduction);
+        }
+
+        // 9. Xóa lịch sử nhập liệu theo Id
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteProduction(int id)
+        {
+            var item = _context.ProductionLogs.FirstOrDefault(x => x.Id == id);
+            if (item == null)
+            {
+                return NotFound();
+            }
+
+            _context.ProductionLogs.Remove(item);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(History));
         }
 
         // --- CÁC HÀM HỖ TRỢ PHÂN TÍCH CSV (HELPER METHODS) ---
